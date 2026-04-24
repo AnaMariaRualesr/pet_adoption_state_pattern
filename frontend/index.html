@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sistema de Adopción de Mascotas</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+    <header class="header">
+        <div class="header-content">
+            <div class="header-left">
+                <span class="header-icon">🐾</span>
+                <div>
+                    <h1 class="header-title">Sistema de Adopción</h1>
+                    <p class="header-subtitle">Gestión de mascotas en busca de hogar</p>
+                </div>
+            </div>
+            <div class="state-legend">
+                <span class="legend-item legend-available">● Disponible</span>
+                <span class="legend-item legend-evaluation">● En Evaluación</span>
+                <span class="legend-item legend-trial">● Período de Prueba</span>
+                <span class="legend-item legend-adopted">● Adoptado</span>
+                <span class="legend-item legend-rejected">● Rechazado</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="main">
+        <section class="register-section">
+            <div class="card">
+                <h2 class="card-title">🏠 Registrar Nueva Mascota</h2>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label class="form-label">Nombre</label>
+                        <input type="text" id="petName" class="form-input" placeholder="Ej: Luna" />
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Especie</label>
+                        <select id="petSpecies" class="form-input">
+                            <option value="">Seleccionar</option>
+                            <option value="Perro">🐶 Perro</option>
+                            <option value="Gato">🐱 Gato</option>
+                            <option value="Conejo">🐰 Conejo</option>
+                            <option value="Ave">🦜 Ave</option>
+                            <option value="Otro">🐾 Otro</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Raza</label>
+                        <input type="text" id="petBreed" class="form-input" placeholder="Ej: Golden Retriever" />
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Edad (años)</label>
+                        <input type="number" id="petAge" class="form-input" placeholder="Ej: 2" min="0" />
+                    </div>
+                </div>
+                <button class="btn btn-primary" onclick="registerPet()">
+                    + Registrar Mascota
+                </button>
+                <p class="form-message" id="formMessage"></p>
+            </div>
+        </section>
+
+        <section class="flow-section">
+            <div class="card">
+                <h2 class="card-title">🔄 Flujo de Estados</h2>
+                <div class="flow-diagram">
+                    <div class="flow-step flow-available">Disponible</div>
+                    <div class="flow-arrow">→</div>
+                    <div class="flow-step flow-evaluation">En Evaluación</div>
+                    <div class="flow-arrow">→</div>
+                    <div class="flow-step flow-trial">Período de Prueba</div>
+                    <div class="flow-arrow">→</div>
+                    <div class="flow-step flow-adopted">Adoptado</div>
+                </div>
+                <div class="flow-diagram flow-secondary">
+                    <div class="flow-step flow-evaluation">En Evaluación</div>
+                    <div class="flow-arrow">→</div>
+                    <div class="flow-step flow-rejected">Rechazado</div>
+                    <div class="flow-arrow">→</div>
+                    <div class="flow-step flow-available">Disponible</div>
+                </div>
+            </div>
+        </section>
+
+        <section class="pets-section">
+            <div class="pets-header">
+                <h2 class="section-title">🐾 Mascotas Registradas</h2>
+                <div class="pets-header-actions">
+                    <button class="btn btn-outline" onclick="loadPets()">↻ Actualizar</button>
+                    <button class="btn btn-danger" onclick="clearAllPets()">🗑️ Limpiar Todo</button>
+                </div>
+            </div>
+            <div class="pets-grid" id="petsGrid">
+                <div class="empty-state">
+                    <span class="empty-icon">🐾</span>
+                    <p>No hay mascotas registradas aún</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>
